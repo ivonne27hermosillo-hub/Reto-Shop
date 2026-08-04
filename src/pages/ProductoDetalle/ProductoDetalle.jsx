@@ -1,0 +1,62 @@
+import './ProductoDetalle.css';
+import { useParams, Link } from 'react-router';
+import { useProductos } from '../../hooks/useProductos';
+import PrecioTag from '../../components/atoms/PrecioTag/PrecioTag';
+import DisponibilidadBadge from '../../components/atoms/DisponibilidadBadge/DisponibilidadBadge';
+import Boton from '../../components/atoms/Boton/Boton';
+import { useCarrito } from '../../hooks/useCarrito';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
+function ProductoDetalle(){
+    const {id} = useParams();
+    const {productos, cargando} = useProductos();
+    const {agregarAlCarrito}=useCarrito();
+
+    const producto = productos.find((p) => p.id === Number(id)); 
+    if (!producto && !cargando){
+        return(
+            <div className='detalle-mensaje'>
+                <p>No encontramos ese Producto</p>
+                <Link className='detalle-volver' to='/catalogo'>↩️ Volver al Catálogo</Link>
+            </div>
+        )
+    }
+
+    if (cargando){
+        return <p className='detalle'>Cargando Producto...</p>
+    }
+
+    useDocumentTitle(producto ? producto.nombre : 'Reto-Shop'); 
+    const otros = productos.filter((p) => p.id !== Number(id)); 
+
+    return(
+        <div className='detalle'>
+            <img
+            src={producto.imagen}
+            alt={producto.nombre}
+            className='detalle-imagen'
+            />
+            
+            <div className='detalle-info'>
+            <h1 className='detalle-nombre'>{producto.nombre}</h1>
+            <p className='detalle-descripcion'>{producto.descripcion}</p>
+            <PrecioTag precio={producto.precio}/>
+            <DisponibilidadBadge stock={producto.stock}/>
+            <Boton
+            texto={producto.stock > 0 ? 'Agregar Al Carrito' : 'No Disponible-Agotado'}
+            disabled={producto.stock === 0}
+            onClick={() => agregarAlCarrito(producto)}
+            />
+            <Link className='detalle-volver' to='/catalogo'>↩️ Volver al Catálogo</Link>
+            </div>
+            <div className='detalle-otros'>
+                <h2>Otros Productos</h2>
+                {otros.map((p) => (
+                    <Link key={p.id} to={`/producto/${p.id}`}>{p.nombre}</Link>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+export default ProductoDetalle;
