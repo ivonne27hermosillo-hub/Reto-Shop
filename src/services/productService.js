@@ -35,7 +35,7 @@
     nombre: "Switch 2",
     precio: 3000,
     stock: 1,
-    imagen: "https://www.amazon.de/-/en/Nintendo-Switch-Neon-Rot-Neon-Blau-Country/dp/B07L21BJN7",
+    imagen: "https://www.liverpool.com.mx/tienda/pdp/consola-nintendo-switch-2-de-256-gb-edicion-estandar/1177646322",
     descripcion: "Consola Swicth 2 con 2 juegos de regalo"
   }
 ];
