@@ -11,7 +11,7 @@
     nombre: "AirPods",
     precio: 3000,
     stock: 3,
-    imagen: "https://www.cnet.com/a/img/resize/113107ec5b367743a108823d379d1ff59abf33ef/hub/2016/09/13/1d528046-b515-48e5-a170-b9895ec09e89/apple-airpods-2016-014.jpg?auto=webp&fit=crop&height=1200&width=1200",
+    imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQviVW6dtm4E-yl36-qLAgO7PZlNfw9YPkUDV__aLRDAIJt2ya7Qnhhl2U&s=10",
     descripcion: "AirPods marca Apple"
   },
    {
@@ -29,6 +29,14 @@
     stock: 13,
     imagen: "https://m.media-amazon.com/images/I/61vnGSz0t5L.jpg",
     descripcion: "Lampara de escritorio giratoria color negro"
+  },
+  {
+    id : 5,
+    nombre: "Switch 2",
+    precio: 3000,
+    stock: 1,
+    imagen: "https://www.gamesmen.com.au/nintendo-switch-neon-joy-con-console-with-super-mario-odyssey-bundle",
+    descripcion: "Consola Swicth 2 con 2 juegos de regalo"
   }
 ];
 
