@@ -35,7 +35,7 @@
     nombre: "Switch 2",
     precio: 3000,
     stock: 1,
-    imagen: "https://www.gamesmen.com.au/nintendo-switch-neon-joy-con-console-with-super-mario-odyssey-bundle",
+    imagen: "https://www.amazon.de/-/en/Nintendo-Switch-Neon-Rot-Neon-Blau-Country/dp/B07L21BJN7",
     descripcion: "Consola Swicth 2 con 2 juegos de regalo"
   }
 ];
